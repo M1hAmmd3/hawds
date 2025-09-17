@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Games</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-bg: rgba(255, 255, 255, 0.95);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --accent-bg: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --primary-text: #ffffff;
+            --secondary-text: rgba(255, 255, 255, 0.8);
+            --dark-text: #2c3e50;
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --success-color: #51cf66;
+            --warning-color: #ffd93d;
+            --danger-color: #ff6b6b;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 30px 60px rgba(0,0,0,0.2);
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --glow: 0 0 20px rgba(255, 107, 107, 0.3);
+        }
+
+        body {
+            font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary-bg);
+            min-height: 100vh;
+            color: var(--primary-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 219, 226, 0.3) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 8px;
+            display: flex;
+            gap: 4px;
+            box-shadow: var(--shadow);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--secondary-text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .lang-btn:hover::before {
+            left: 100%;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-bg);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: var(--glow);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin: 80px 0 60px 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 60px 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #f093fb);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: gradient 5s ease infinite;
+        }
+
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            color: var(--secondary-text);
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .game-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .game-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, transparent 70%);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-card:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .game-card:hover {
+            transform: perspective(1000px) rotateX(-5deg) translateY(-15px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(255, 107, 107, 0.3);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            display: block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-text);
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-description {
+            font-size: 1rem;
+            color: var(--secondary-text);
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-area {
+            display: none;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-btn {
+            background: var(--accent-bg);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .back-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .game-canvas {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            margin: 30px auto;
+            display: block;
+            background: rgba(255, 255, 255, 0.95);
+            max-width: 100%;
+            height: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .game-controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .game-btn {
+            background: linear-gradient(135deg, var(--primary-color), #ff8a80);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 10px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .game-btn:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .score {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin: 20px 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        /* Mobile Controls */
+        .mobile-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: none;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .mobile-controls.show {
+            display: flex;
+        }
+
+        .control-btn {
+            width: 65px;
+            height: 65px;
+            border: none;
+            border-radius: 50%;
+            background: var(--accent-bg);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
+            box-shadow: var(--glow);
+        }
+
+        .control-dpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-right: 20px;
+        }
+
+        .control-dpad .control-btn {
+            width: 55px;
+            height: 55px;
+            font-size: 1.2rem;
+        }
+
+        .control-dpad .control-btn:nth-child(2) { grid-column: 2; }
+        .control-dpad .control-btn:nth-child(3) { grid-column: 1; grid-row: 2; }
+        .control-dpad .control-btn:nth-child(4) { grid-column: 3; grid-row: 2; }
+        .control-dpad .control-btn:nth-child(5) { grid-column: 2; grid-row: 3; }
+
+        /* Game specific styles */
+        .word-input {
+            padding: 18px 25px;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            margin: 20px;
+            width: 100%;
+            max-width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark-text);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .word-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: var(--glow);
+        }
+
+        .word-question {
+            font-size: 1.4rem;
+            margin: 30px 0;
+            color: var(--primary-text);
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 450px;
+            margin: 30px auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .memory-card:hover {
+            transform: scale(1.08);
+            border-color: var(--primary-color);
+            box-shadow: var(--glow);
+        }
+
+        .rps-choices {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .rps-choice {
+            font-size: 4.5rem;
+            padding: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .rps-choice:hover {
+            transform: scale(1.15);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tic-tac-toe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 350px;
+            margin: 30px auto;
+        }
+
+        .tic-cell {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--dark-text);
+        }
+
+        .tic-cell:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.05);
+            box-shadow: var(--glow);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header {
+                margin: 100px 0 40px 0;
+                padding: 40px 20px;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .game-card {
+                padding: 30px 20px;
+            }
+
+            .game-area {
+                padding: 30px 20px;
+            }
+
+            .rps-choices {
+                gap: 20px;
+            }
+
+            .rps-choice {
+                font-size: 3.5rem;
+                padding: 20px;
+            }
+
+            .mobile-controls {
+                display: flex;
+            }
+
+            .language-selector {
+                top: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .language-selector {
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        /* Additional Effects */
+        .game-card:nth-child(1) { animation-delay: 0.1s; }
+        .game-card:nth-child(2) { animation-delay: 0.2s; }
+        .game-card:nth-child(3) { animation-delay: 0.3s; }
+        .game-card:nth-child(4) { animation-delay: 0.4s; }
+        .game-card:nth-child(5) { animation-delay: 0.5s; }
+        .game-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .game-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Language-specific styles */
+        [dir="ltr"] .language-selector {
+            left: 30px;
+            right: auto;
+        }
+
+        [dir="ltr"] .back-btn::after {
+            content: " ←";
+        }
+
+        [dir="rtl"] .back-btn::after {
+            content: " →";
+        }
+
+        /* Game Result Styles */
+        .game-result {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <button class="lang-btn active" onclick="setLanguage('ar')">العربية</button>
+        <button class="lang-btn" onclick="setLanguage('en')">English</button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1 data-ar="🎮 موقع الألعاب المذهل 🎮" data-en="🎮 Amazing Games Website 🎮">🎮 موقع الألعاب المذهل 🎮</h1>
+                <p data-ar="اختر لعبتك المفضلة واستمتع بتجربة لعب لا تُنسى!" data-en="Choose your favorite game and enjoy an unforgettable gaming experience!">اختر لعبتك المفضلة واستمتع بتجربة لعب لا تُنسى!</p>
+            </div>
+        </div>
+
+        <div id="main-menu" class="games-grid">
+            <div class="game-card" onclick="showGame('flappy-bird')">
+                <span class="game-icon">🐦</span>
+                <div class="game-title" data-ar="قفزة الطائر" data-en="Flying Bird">قفزة الطائر</div>
+                <div class="game-description" data-ar="مثل Flappy Bird - اجعل الطائر يطير عبر الأنابيب" data-en="Like Flappy Bird - make the bird fly through pipes">مثل Flappy Bird - اجعل الطائر يطير عبر الأنابيب</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('desert-runner')">
+                <span class="game-icon">🏃‍♂️</span>
+                <div class="game-title" data-ar="عداء الصحراء" data-en="Desert Runner">عداء الصحراء</div>
+                <div class="game-description" data-ar="اجري بلا توقف وتجنب العقبات" data-en="Run endlessly and avoid obstacles">اجري بلا توقف وتجنب العقبات</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('match-3')">
+                <span class="game-icon">💎</span>
+                <div class="game-title" data-ar="لغز المطابقة" data-en="Match Puzzle">لغز المطابقة</div>
+                <div class="game-description" data-ar="اجمع ثلاثة أحجار متشابهة أو أكثر" data-en="Match three or more similar gems">اجمع ثلاثة أحجار متشابهة أو أكثر</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('ball-bounce')">
+                <span class="game-icon">⚽</span>
+                <div class="game-title" data-ar="كرة تتدحرج" data-en="Bouncing Ball">كرة تتدحرج</div>
+                <div class="game-description" data-ar="تحكم في الكرة المتدحرجة" data-en="Control the bouncing ball">تحكم في الكرة المتدحرجة</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('maze')">
+                <span class="game-icon">🌀</span>
+                <div class="game-title" data-ar="متاهة بسيطة" data-en="Simple Maze">متاهة بسيطة</div>
+                <div class="game-description" data-ar="اعثر على الطريق للخروج من المتاهة" data-en="Find the way out of the maze">اعثر على الطريق للخروج من المتاهة</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('memory')">
+                <span class="game-icon">🧠</span>
+                <div class="game-title" data-ar="ذاكرة الصور" data-en="Memory Game">ذاكرة الصور</div>
+                <div class="game-description" data-ar="اختبر ذاكرتك بمطابقة الصور" data-en="Test your memory by matching images">اختبر ذاكرتك بمطابقة الصور</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('word-quiz')">
+                <span class="game-icon">📚</span>
+                <div class="game-title" data-ar="لعبة الكلمات السريعة" data-en="Quick Word Game">لعبة الكلمات السريعة</div>
+                <div class="game-description" data-ar="أجب على الأسئلة بسرعة" data-en="Answer questions quickly">أجب على الأسئلة بسرعة</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('speed-challenge')">
+                <span class="game-icon">⚡</span>
+                <div class="game-title" data-ar="تحدي السرعة" data-en="Speed Challenge">تحدي السرعة</div>
+                <div class="game-description" data-ar="اضغط الزر الصحيح بأسرع ما يمكن" data-en="Press the correct button as fast as possible">اضغط الزر الصحيح بأسرع ما يمكن</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('platform-jumper')">
+                <span class="game-icon">🦘</span>
+                <div class="game-title" data-ar="القفز بين المنصات" data-en="Platform Jumper">القفز بين المنصات</div>
+                <div class="game-description" data-ar="اقفز من منصة إلى أخرى" data-en="Jump from platform to platform">اقفز من منصة إلى أخرى</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('target-shooting')">
+                <span class="game-icon">🎯</span>
+                <div class="game-title" data-ar="رمي السهام" data-en="Target Shooting">رمي السهام</div>
+                <div class="game-description" data-ar="اصب الهدف بدقة عالية" data-en="Hit the target with high accuracy">اصب الهدف بدقة عالية</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('rock-paper-scissors')">
+                <span class="game-icon">✂️</span>
+                <div class="game-title" data-ar="حجر ورق مقص" data-en="Rock Paper Scissors">حجر ورق مقص</div>
+                <div class="game-description" data-ar="العب ضد الذكاء الاصطناعي" data-en="Play against AI">العب ضد الذكاء الاصطناعي</div>
+            </div>
+
+            <div class="game-card" onclick="showGame('tic-tac-toe')">
+                <span class="game-icon">❌</span>
+                <div class="game-title" data-ar="XO" data-en="Tic Tac Toe">XO</div>
+                <div class="game-description" data-ar="العب XO ضد الذكاء الاصطناعي" data-en="Play Tic Tac Toe against AI">العب XO ضد الذكاء الاصطناعي</div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls" id="mobile-controls">
+            <div class="control-dpad">
+                <button class="control-btn" data-action="up">↑</button>
+                <button class="control-btn" data-action="left">←</button>
+                <button class="control-btn" data-action="right">→</button>
+                <button class="control-btn" data-action="down">↓</button>
+            </div>
+            <button class="control-btn" data-action="jump" data-ar="قفز" data-en="Jump">قفز</button>
+            <button class="control-btn" data-action="action" data-ar="عمل" data-en="Action">عمل</button>
+        </div>
+
+        <!-- Flappy Bird Game -->
+        <div id="flappy-bird" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()" data-ar="العودة للقائمة الرئيسية" data-en="Back to Main Menu">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="قفزة الطائر" data-en="Flying Bird">قفزة الطائر</h2>
+            <canvas id="flappy-canvas" class="game-canvas" width="400" height="600"></canvas>
+            <div class="game-controls">
+                <div class="score" id="flappy-score">النقاط: 0</div>
+                <button class="game-btn" onclick="startFlappyBird()" data-ar="ابدأ اللعبة" data-en="Start Game">ابدأ اللعبة</button>
+                <p data-ar="اضغط مسافة أو انقر للطيران" data-en="Press space or click to fly">اضغط مسافة أو انقر للطيران</p>
+            </div>
+        </div>
+
+        <!-- Memory Game -->
+        <div id="memory" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()" data-ar="العودة للقائمة الرئيسية" data-en="Back to Main Menu">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="لعبة الذاكرة" data-en="Memory Game">لعبة الذاكرة</h2>
+            <div class="score" id="memory-score">النقاط: 0</div>
+            <div class="memory-grid" id="memory-grid"></div>
+            <button class="game-btn" onclick="startMemoryGame()" data-ar="لعبة جديدة" data-en="New Game">لعبة جديدة</button>
+        </div>
+
+        <!-- Word Quiz -->
+        <div id="word-quiz" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()" data-ar="العودة للقائمة الرئيسية" data-en="Back to Main Menu">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="لعبة الكلمات السريعة" data-en="Quick Word Game">لعبة الكلمات السريعة</h2>
+            <div class="word-game">
+                <div class="score" id="word-score">النقاط: 0</div>
+                <div class="word-question" id="word-question">اضغط "ابدأ" لبدء اللعبة</div>
+                <input type="text" id="word-input" class="word-input" placeholder="اكتب الإجابة هنا">
+                <br>
+                <button class="game-btn" onclick="startWordQuiz()" data-ar="ابدأ اللعبة" data-en="Start Game">ابدأ اللعبة</button>
+                <button class="game-btn" onclick="submitAnswer()" data-ar="إرسال الإجابة" data-en="Submit Answer">إرسال الإجابة</button>
+            </div>
+        </div>
+
+        <!-- Rock Paper Scissors -->
+        <div id="rock-paper-scissors" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()" data-ar="العودة للقائمة الرئيسية" data-en="Back to Main Menu">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="حجر ورق مقص" data-en="Rock Paper Scissors">حجر ورق مقص</h2>
+            <div class="score" id="rps-score">أنت: 0 | الكمبيوتر: 0</div>
+            <div class="rps-choices">
+                <div class="rps-choice" onclick="playRPS('rock')">🗿</div>
+                <div class="rps-choice" onclick="playRPS('paper')">📄</div>
+                <div class="rps-choice" onclick="playRPS('scissors')">✂️</div>
+            </div>
+            <div id="rps-result" class="game-result"></div>
+        </div>
+
+        <!-- Tic Tac Toe -->
+        <div id="tic-tac-toe" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()" data-ar="العودة للقائمة الرئيسية" data-en="Back to Main Menu">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="XO" data-en="Tic Tac Toe">XO</h2>
+            <div id="tic-result" class="game-result">دورك - أنت X</div>
+            <div class="tic-tac-toe-grid" id="tic-grid"></div>
+            <button class="game-btn" onclick="resetTicTacToe()" data-ar="لعبة جديدة" data-en="New Game">لعبة جديدة</button>
+        </div>
+
+        <!-- Speed Challenge -->
+        <div id="speed-challenge" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()" data-ar="العودة للقائمة الرئيسية" data-en="Back to Main Menu">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="تحدي السرعة" data-en="Speed Challenge">تحدي السرعة</h2>
+            <div class="score" id="speed-score">النقاط: 0</div>
+            <div id="speed-instruction" class="game-result">اضغط ابدأ للعب</div>
+            <div id="speed-buttons" style="text-align: center; margin: 20px 0;"></div>
+            <button class="game-btn" onclick="startSpeedChallenge()" data-ar="ابدأ التحدي" data-en="Start Challenge">ابدأ التحدي</button>
+        </div>
+
+        <!-- Other games with simplified versions -->
+        <div id="desert-runner" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="عداء الصحراء" data-en="Desert Runner">عداء الصحراء</h2>
+            <canvas id="runner-canvas" class="game-canvas" width="800" height="400"></canvas>
+            <div class="game-controls">
+                <div class="score" id="runner-score">المسافة: 0</div>
+                <button class="game-btn" onclick="startRunner()" data-ar="ابدأ الجري" data-en="Start Running">ابدأ الجري</button>
+                <p data-ar="استخدم مسافة للقفز" data-en="Use space to jump">استخدم مسافة للقفز</p>
+            </div>
+        </div>
+
+        <div id="match-3" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="لغز المطابقة" data-en="Match Puzzle">لغز المطابقة</h2>
+            <canvas id="match3-canvas" class="game-canvas" width="400" height="600"></canvas>
+            <div class="game-controls">
+                <div class="score" id="match3-score">النقاط: 0</div>
+                <button class="game-btn" onclick="startMatch3()" data-ar="لعبة جديدة" data-en="New Game">لعبة جديدة</button>
+            </div>
+        </div>
+
+        <div id="ball-bounce" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="كرة تتدحرج" data-en="Bouncing Ball">كرة تتدحرج</h2>
+            <canvas id="ball-canvas" class="game-canvas" width="600" height="400"></canvas>
+            <div class="game-controls">
+                <div class="score" id="ball-score">النقاط: 0</div>
+                <button class="game-btn" onclick="startBallGame()" data-ar="ابدأ اللعبة" data-en="Start Game">ابدأ اللعبة</button>
+                <p data-ar="استخدم الأسهم للتحكم" data-en="Use arrows to control">استخدم الأسهم للتحكم</p>
+            </div>
+        </div>
+
+        <div id="maze" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="متاهة بسيطة" data-en="Simple Maze">متاهة بسيطة</h2>
+            <canvas id="maze-canvas" class="game-canvas" width="500" height="500"></canvas>
+            <div class="game-controls">
+                <button class="game-btn" onclick="generateMaze()" data-ar="متاهة جديدة" data-en="New Maze">متاهة جديدة</button>
+                <p data-ar="استخدم الأسهم للحركة" data-en="Use arrows to move">استخدم الأسهم للحركة</p>
+            </div>
+        </div>
+
+        <div id="platform-jumper" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="القفز بين المنصات" data-en="Platform Jumper">القفز بين المنصات</h2>
+            <canvas id="platform-canvas" class="game-canvas" width="600" height="500"></canvas>
+            <div class="game-controls">
+                <div class="score" id="platform-score">النقاط: 0</div>
+                <button class="game-btn" onclick="startPlatformGame()" data-ar="ابدأ اللعبة" data-en="Start Game">ابدأ اللعبة</button>
+                <p data-ar="استخدم الأسهم للحركة والقفز" data-en="Use arrows to move and jump">استخدم الأسهم للحركة والقفز</p>
+            </div>
+        </div>
+
+        <div id="target-shooting" class="game-area">
+            <button class="back-btn" onclick="showMainMenu()">العودة للقائمة الرئيسية</button>
+            <h2 data-ar="رمي السهام" data-en="Target Shooting">رمي السهام</h2>
+            <canvas id="target-canvas" class="game-canvas" width="500" height="500"></canvas>
+            <div class="game-controls">
+                <div class="score" id="target-score">النقاط: 0</div>
+                <button class="game-btn" onclick="startTargetGame()" data-ar="ابدأ اللعبة" data-en="Start Game">ابدأ اللعبة</button>
+                <p data-ar="انقر لرمي السهم" data-en="Click to shoot arrow">انقر لرمي السهم</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language System
+        let currentLanguage = 'ar';
+        const translations = {
+            ar: {
+                score: 'النقاط',
+                distance: 'المسافة',
+                you: 'أنت',
+                computer: 'الكمبيوتر',
+                yourTurn: 'دورك - أنت X',
+                gameOver: 'انتهت اللعبة!',
+                youWin: 'فزت!',
+                youLose: 'خسرت!',
+                draw: 'تعادل!',
+                finalScore: 'النقاط النهائية',
+                timeUp: 'انتهى الوقت!',
+                congratulations: 'تهانينا!',
+                correctAnswer: 'إجابة صحيحة!',
+                wrongAnswer: 'إجابة خاطئة!',
+                correctAnswerIs: 'الإجابة الصحيحة',
+                clickStart: 'اضغط "ابدأ" لبدء اللعبة',
+                clickToPlay: 'اضغط ابدأ للعب',
+                pressSpace: 'اضغط مسافة أو انقر للطيران',
+                pressCorrectButton: 'اضغط الزر',
+                red: 'الأحمر',
+                blue: 'الأزرق',
+                orange: 'البرتقالي',
+                green: 'الأخضر',
+                purple: 'البنفسجي',
+                collectedAllCoins: 'جمعت كل العملات!',
+                reachedExit: 'وصلت للخروج من المتاهة!',
+                completedGame: 'أكملت اللعبة بنقاط'
+            },
+            en: {
+                score: 'Score',
+                distance: 'Distance',
+                you: 'You',
+                computer: 'Computer',
+                yourTurn: 'Your turn - You are X',
+                gameOver: 'Game Over!',
+                youWin: 'You Win!',
+                youLose: 'You Lose!',
+                draw: 'Draw!',
+                finalScore: 'Final Score',
+                timeUp: 'Time Up!',
+                congratulations: 'Congratulations!',
+                correctAnswer: 'Correct Answer!',
+                wrongAnswer: 'Wrong Answer!',
+                correctAnswerIs: 'Correct answer is',
+                clickStart: 'Click "Start" to begin the game',
+                clickToPlay: 'Click Start to Play',
+                pressSpace: 'Press space or click to fly',
+                pressCorrectButton: 'Press the',
+                red: 'Red',
+                blue: 'Blue',
+                orange: 'Orange',
+                green: 'Green',
+                purple: 'Purple',
+                collectedAllCoins: 'Collected all coins!',
+                reachedExit: 'Reached the maze exit!',
+                completedGame: 'Completed the game with score'
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            const html = document.getElementById('html-root');
+            const langBtns = document.querySelectorAll('.lang-btn');
+            
+            html.lang = lang;
+            html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            langBtns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="setLanguage('${lang}')"]`).classList.add('active');
+            
+            document.querySelectorAll(`[data-${lang}]`).forEach(element => {
+                element.textContent = element.getAttribute(`data-${lang}`);
+            });
+            
+            const wordInput = document.getElementById('word-input');
+            if (wordInput) {
+                wordInput.placeholder = lang === 'ar' ? 'اكتب الإجابة هنا' : 'Type your answer here';
+            }
+            
+            updateMobileControlsText();
+        }
+
+        function updateMobileControlsText() {
+            const controls = document.querySelectorAll('.mobile-controls .control-btn[data-ar]');
+            controls.forEach(btn => {
+                const text = btn.getAttribute(`data-${currentLanguage}`);
+                if (text) btn.textContent = text;
+            });
+        }
+
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        // Global variables
+        let currentGame = null;
+        let gameStates = {};
+        let mobileControlsActive = false;
+        let gameAnimations = {}; // Store animation frame IDs
+
+        // Reset game function - called when entering a game
+        function resetGame(gameId) {
+            // Clear any running animations
+            if (gameAnimations[gameId]) {
+                cancelAnimationFrame(gameAnimations[gameId]);
+                delete gameAnimations[gameId];
+            }
+            
+            // Reset game-specific states
+            switch(gameId) {
+                case 'flappy-bird':
+                    const flappyCanvas = document.getElementById('flappy-canvas');
+                    if (flappyCanvas) {
+                        const ctx = flappyCanvas.getContext('2d');
+                        ctx.clearRect(0, 0, flappyCanvas.width, flappyCanvas.height);
+                    }
+                    document.getElementById('flappy-score').textContent = `${t('score')}: 0`;
+                    break;
+                    
+                case 'memory':
+                    document.getElementById('memory-grid').innerHTML = '';
+                    document.getElementById('memory-score').textContent = `${t('score')}: 0`;
+                    break;
+                    
+                case 'word-quiz':
+                    document.getElementById('word-score').textContent = `${t('score')}: 0`;
+                    document.getElementById('word-question').textContent = t('clickStart');
+                    document.getElementById('word-input').value = '';
+                    break;
+                    
+                case 'rock-paper-scissors':
+                    rpsScore = { player: 0, computer: 0 };
+                    document.getElementById('rps-score').textContent = `${t('you')}: 0 | ${t('computer')}: 0`;
+                    document.getElementById('rps-result').innerHTML = '';
+                    break;
+                    
+                case 'tic-tac-toe':
+                    resetTicTacToe();
+                    break;
+                    
+                case 'speed-challenge':
+                    speedChallenge = { score: 0, level: 1, timeLeft: 10, active: false, correctButton: 0 };
+                    document.getElementById('speed-score').textContent = `${t('score')}: 0`;
+                    document.getElementById('speed-instruction').textContent = t('clickToPlay');
+                    document.getElementById('speed-buttons').innerHTML = '';
+                    break;
+                    
+                case 'desert-runner':
+                    const runnerCanvas = document.getElementById('runner-canvas');
+                    if (runnerCanvas) {
+                        const ctx = runnerCanvas.getContext('2d');
+                        ctx.clearRect(0, 0, runnerCanvas.width, runnerCanvas.height);
+                    }
+                    document.getElementById('runner-score').textContent = `${t('distance')}: 0`;
+                    break;
+                    
+                case 'match-3':
+                    const match3Canvas = document.getElementById('match3-canvas');
+                    if (match3Canvas) {
+                        const ctx = match3Canvas.getContext('2d');
+                        ctx.clearRect(0, 0, match3Canvas.width, match3Canvas.height);
+                    }
+                    document.getElementById('match3-score').textContent = `${t('score')}: 0`;
+                    break;
+                    
+                case 'ball-bounce':
+                    const ballCanvas = document.getElementById('ball-canvas');
+                    if (ballCanvas) {
+                        const ctx = ballCanvas.getContext('2d');
+                        ctx.clearRect(0, 0, ballCanvas.width, ballCanvas.height);
+                    }
+                    document.getElementById('ball-score').textContent = `${t('score')}: 0`;
+                    break;
+                    
+                case 'maze':
+                    const mazeCanvas = document.getElementById('maze-canvas');
+                    if (mazeCanvas) {
+                        const ctx = mazeCanvas.getContext('2d');
+                        ctx.clearRect(0, 0, mazeCanvas.width, mazeCanvas.height);
+                    }
+                    break;
+                    
+                case 'platform-jumper':
+                    const platformCanvas = document.getElementById('platform-canvas');
+                    if (platformCanvas) {
+                        const ctx = platformCanvas.getContext('2d');
+                        ctx.clearRect(0, 0, platformCanvas.width, platformCanvas.height);
+                    }
+                    document.getElementById('platform-score').textContent = `${t('score')}: 0`;
+                    break;
+                    
+                case 'target-shooting':
+                    const targetCanvas = document.getElementById('target-canvas');
+                    if (targetCanvas) {
+                        const ctx = targetCanvas.getContext('2d');
+                        ctx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+                    }
+                    document.getElementById('target-score').textContent = `${t('score')}: 0`;
+                    break;
+            }
+        }
+
+        // Mobile Controls System
+        function setupMobileControls() {
+            const controls = document.getElementById('mobile-controls');
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            
+            if (isTouchDevice) {
+                controls.classList.add('show');
+                mobileControlsActive = true;
+                
+                controls.addEventListener('touchstart', handleMobileControl, { passive: false });
+                controls.addEventListener('click', handleMobileControl);
+            }
+        }
+
+        function handleMobileControl(e) {
+            e.preventDefault();
+            const btn = e.target.closest('.control-btn');
+            if (!btn) return;
+            
+            const action = btn.dataset.action;
+            simulateKeyPress(action);
+        }
+
+        function simulateKeyPress(action) {
+            const keyMap = {
+                up: 'ArrowUp',
+                down: 'ArrowDown',
+                left: 'ArrowLeft',
+                right: 'ArrowRight',
+                jump: ' ',
+                action: 'Enter'
+            };
+            
+            const key = keyMap[action];
+            if (key) {
+                const event = new KeyboardEvent('keydown', { key, code: key });
+                document.dispatchEvent(event);
+            }
+        }
+
+        // Show game function with reset
+        function showGame(gameId) {
+            document.getElementById('main-menu').style.display = 'none';
+            document.querySelectorAll('.game-area').forEach(area => area.style.display = 'none');
+            document.getElementById(gameId).style.display = 'block';
+            currentGame = gameId;
+            
+            // Reset the game state when entering
+            resetGame(gameId);
+            
+            // Auto-generate maze when entering maze game
+            if (gameId === 'maze') {
+                generateMaze();
+            }
+            
+            const gamesNeedingControls = ['flappy-bird', 'desert-runner', 'platform-jumper', 'ball-bounce', 'maze'];
+            if (gamesNeedingControls.includes(gameId) && mobileControlsActive) {
+                document.getElementById('mobile-controls').style.display = 'flex';
+            } else {
+                document.getElementById('mobile-controls').style.display = 'none';
+            }
+        }
+
+        function showMainMenu() {
+            // Clear all running animations
+            Object.values(gameAnimations).forEach(id => cancelAnimationFrame(id));
+            gameAnimations = {};
+            
+            document.getElementById('main-menu').style.display = 'grid';
+            document.querySelectorAll('.game-area').forEach(area => area.style.display = 'none');
+            document.getElementById('mobile-controls').style.display = 'none';
+            currentGame = null;
+        }
+
+        // Flappy Bird Game
+        function startFlappyBird() {
+            const canvas = document.getElementById('flappy-canvas');
+            const ctx = canvas.getContext('2d');
+            let bird = { x: 50, y: 300, velocity: 0 };
+            let pipes = [];
+            let score = 0;
+            let gameRunning = true;
+
+            document.getElementById('flappy-score').textContent = `${t('score')}: ${score}`;
+
+            function drawBird() {
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(bird.x, bird.y, 20, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = '#000';
+                ctx.beginPath();
+                ctx.arc(bird.x + 8, bird.y - 8, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function drawPipes() {
+                ctx.fillStyle = '#32CD32';
+                pipes.forEach(pipe => {
+                    ctx.fillRect(pipe.x, 0, pipe.width, pipe.topHeight);
+                    ctx.fillRect(pipe.x, pipe.topHeight + pipe.gap, pipe.width, canvas.height);
+                });
+            }
+
+            function updateGame() {
+                if (!gameRunning || currentGame !== 'flappy-bird') return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                gradient.addColorStop(0, '#87CEEB');
+                gradient.addColorStop(1, '#98FB98');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                bird.velocity += 0.5;
+                bird.y += bird.velocity;
+
+                if (pipes.length === 0 || pipes[pipes.length - 1].x < canvas.width - 200) {
+                    pipes.push({
+                        x: canvas.width,
+                        width: 60,
+                        topHeight: Math.random() * 200 + 50,
+                        gap: 150
+                    });
+                }
+
+                pipes.forEach((pipe, index) => {
+                    pipe.x -= 3;
+                    if (pipe.x + pipe.width < 0) {
+                        pipes.splice(index, 1);
+                        score++;
+                        document.getElementById('flappy-score').textContent = `${t('score')}: ${score}`;
+                    }
+                });
+
+                pipes.forEach(pipe => {
+                    if (bird.x + 20 > pipe.x && bird.x - 20 < pipe.x + pipe.width) {
+                        if (bird.y - 20 < pipe.topHeight || bird.y + 20 > pipe.topHeight + pipe.gap) {
+                            gameRunning = false;
+                            alert(`${t('gameOver')} ${t('finalScore')}: ${score}`);
+                        }
+                    }
+                });
+
+                if (bird.y < 0 || bird.y > canvas.height) {
+                    gameRunning = false;
+                    alert(`${t('gameOver')} ${t('finalScore')}: ${score}`);
+                }
+
+                drawPipes();
+                drawBird();
+
+                if (gameRunning) {
+                    gameAnimations['flappy-bird'] = requestAnimationFrame(updateGame);
+                }
+            }
+
+            function jump() {
+                if (gameRunning) {
+                    bird.velocity = -10;
+                }
+            }
+
+            canvas.addEventListener('click', jump);
+            document.addEventListener('keydown', (e) => {
+                if ((e.code === 'Space' || e.key === ' ') && currentGame === 'flappy-bird') {
+                    e.preventDefault();
+                    jump();
+                }
+            });
+
+            updateGame();
+        }
+
+        // Memory Game
+        function startMemoryGame() {
+            const grid = document.getElementById('memory-grid');
+            const emojis = ['🎮', '🎯', '🎲', '🎪', '🎭', '🎨', '🎸', '🎹'];
+            const cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            let flippedCards = [];
+            let matchedPairs = 0;
+            let score = 0;
+
+            grid.innerHTML = '';
+            document.getElementById('memory-score').textContent = `${t('score')}: ${score}`;
+
+            cards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.textContent = '?';
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            });
+
+            function flipCard() {
+                if (flippedCards.length < 2 && !this.classList.contains('flipped')) {
+                    this.textContent = this.dataset.emoji;
+                    this.classList.add('flipped');
+                    flippedCards.push(this);
+
+                    if (flippedCards.length === 2) {
+                        setTimeout(checkMatch, 1000);
+                    }
+                }
+            }
+
+            function checkMatch() {
+                const [card1, card2] = flippedCards;
+                
+                if (card1.dataset.emoji === card2.dataset.emoji) {
+                    matchedPairs++;
+                    score += 10;
+                    card1.style.background = 'var(--success-color)';
+                    card2.style.background = 'var(--success-color)';
+                    
+                    if (matchedPairs === emojis.length) {
+                        alert(`${t('congratulations')} ${t('completedGame')}: ${score}`);
+                    }
+                } else {
+                    card1.textContent = '?';
+                    card2.textContent = '?';
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                }
+                
+                flippedCards = [];
+                document.getElementById('memory-score').textContent = `${t('score')}: ${score}`;
+            }
+        }
+
+        // Word Quiz
+        let wordQuizData = {
+            questions: {
+                ar: [
+                    { question: "ما هي عاصمة فرنسا؟", answer: "باريس" },
+                    { question: "كم عدد أيام السنة؟", answer: "365" },
+                    { question: "ما هو أكبر المحيطات؟", answer: "الهادئ" },
+                    { question: "من هو مخترع المصباح الكهربائي؟", answer: "اديسون" },
+                    { question: "ما هو أطول نهر في العالم؟", answer: "النيل" },
+                    { question: "كم عدد قارات العالم؟", answer: "7" },
+                    { question: "ما هي أكبر دولة في العالم؟", answer: "روسيا" },
+                    { question: "في أي عام اكتشفت أمريكا؟", answer: "1492" }
+                ],
+                en: [
+                    { question: "What is the capital of France?", answer: "Paris" },
+                    { question: "How many days in a year?", answer: "365" },
+                    { question: "What is the largest ocean?", answer: "Pacific" },
+                    { question: "Who invented the light bulb?", answer: "Edison" },
+                    { question: "What is the longest river in the world?", answer: "Nile" },
+                    { question: "How many continents are there?", answer: "7" },
+                    { question: "What is the largest country in the world?", answer: "Russia" },
+                    { question: "In which year was America discovered?", answer: "1492" }
+                ]
+            },
+            currentQuestion: 0,
+            score: 0,
+            timeLeft: 30
+        };
+
+        function startWordQuiz() {
+            wordQuizData.currentQuestion = 0;
+            wordQuizData.score = 0;
+            wordQuizData.timeLeft = 30;
+            
+            document.getElementById('word-score').textContent = `${t('score')}: ${wordQuizData.score}`;
+            showNextQuestion();
+            startTimer();
+        }
+
+        function showNextQuestion() {
+            const questions = wordQuizData.questions[currentLanguage];
+            if (wordQuizData.currentQuestion >= questions.length) {
+                alert(`${t('gameOver')} ${t('finalScore')}: ${wordQuizData.score}`);
+                return;
+            }
+            
+            const question = questions[wordQuizData.currentQuestion];
+            document.getElementById('word-question').textContent = question.question;
+            document.getElementById('word-input').value = '';
+            document.getElementById('word-input').focus();
+        }
+
+        function submitAnswer() {
+            const questions = wordQuizData.questions[currentLanguage];
+            const userAnswer = document.getElementById('word-input').value.trim();
+            const correctAnswer = questions[wordQuizData.currentQuestion].answer;
+            
+            if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                wordQuizData.score += 10;
+                alert(`${t('correctAnswer')} +10 ${t('score').toLowerCase()}`);
+            } else {
+                alert(`${t('wrongAnswer')} ${t('correctAnswerIs')}: ${correctAnswer}`);
+            }
+            
+            wordQuizData.currentQuestion++;
+            document.getElementById('word-score').textContent = `${t('score')}: ${wordQuizData.score}`;
+            showNextQuestion();
+        }
+
+        function startTimer() {
+            const timer = setInterval(() => {
+                wordQuizData.timeLeft--;
+                if (wordQuizData.timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert(`${t('timeUp')} ${t('finalScore')}: ${wordQuizData.score}`);
+                }
+            }, 1000);
+        }
+
+        // Rock Paper Scissors
+        let rpsScore = { player: 0, computer: 0 };
+
+        function playRPS(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            
+            const choiceEmojis = {
+                rock: '🗿',
+                paper: '📄',
+                scissors: '✂️'
+            };
+            
+            let result = '';
+            
+            if (playerChoice === computerChoice) {
+                result = t('draw');
+            } else if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                result = t('youWin');
+                rpsScore.player++;
+            } else {
+                result = t('youLose');
+                rpsScore.computer++;
+            }
+            
+            document.getElementById('rps-result').innerHTML = `
+                <p>${t('you')}: ${choiceEmojis[playerChoice]} | ${t('computer')}: ${choiceEmojis[computerChoice]}</p>
+                <p style="font-weight: bold; color: var(--primary-color);">${result}</p>
+            `;
+            
+            document.getElementById('rps-score').textContent = `${t('you')}: ${rpsScore.player} | ${t('computer')}: ${rpsScore.computer}`;
+        }
+
+        // Tic Tac Toe
+        let ticTacToe = {
+            board: Array(9).fill(''),
+            currentPlayer: 'X',
+            gameActive: true
+        };
+
+        function initTicTacToe() {
+            const grid = document.getElementById('tic-grid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'tic-cell';
+                cell.dataset.index = i;
+                cell.addEventListener('click', handleTicMove);
+                grid.appendChild(cell);
+            }
+        }
+
+        function handleTicMove(e) {
+            const index = e.target.dataset.index;
+            
+            if (ticTacToe.board[index] === '' && ticTacToe.gameActive && ticTacToe.currentPlayer === 'X') {
+                ticTacToe.board[index] = 'X';
+                e.target.textContent = 'X';
+                e.target.style.color = 'var(--secondary-color)';
+                
+                if (checkTicWinner()) {
+                    document.getElementById('tic-result').textContent = `${t('youWin')} 🎉`;
+                    ticTacToe.gameActive = false;
+                    return;
+                }
+                
+                if (ticTacToe.board.every(cell => cell !== '')) {
+                    document.getElementById('tic-result').textContent = t('draw');
+                    ticTacToe.gameActive = false;
+                    return;
+                }
+                
+                setTimeout(() => {
+                    makeAIMove();
+                }, 500);
+            }
+        }
+
+        function makeAIMove() {
+            if (!ticTacToe.gameActive) return;
+            
+            let bestMove = findBestMove('O') || findBestMove('X') || getRandomMove();
+            
+            if (bestMove !== -1) {
+                ticTacToe.board[bestMove] = 'O';
+                const cell = document.querySelector(`[data-index="${bestMove}"]`);
+                cell.textContent = 'O';
+                cell.style.color = 'var(--primary-color)';
+                
+                if (checkTicWinner()) {
+                    document.getElementById('tic-result').textContent = `${t('computer')} ${t('youWin').toLowerCase()}!`;
+                    ticTacToe.gameActive = false;
+                    return;
+                }
+                
+                if (ticTacToe.board.every(cell => cell !== '')) {
+                    document.getElementById('tic-result').textContent = t('draw');
+                    ticTacToe.gameActive = false;
+                    return;
+                }
+                
+                document.getElementById('tic-result').textContent = t('yourTurn');
+            }
+        }
+
+        function findBestMove(player) {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+            
+            for (let pattern of winPatterns) {
+                const values = pattern.map(i => ticTacToe.board[i]);
+                if (values.filter(v => v === player).length === 2 && values.includes('')) {
+                    return pattern[values.indexOf('')];
+                }
+            }
+            return null;
+        }
+
+        function getRandomMove() {
+            const emptyCells = ticTacToe.board.map((cell, index) => cell === '' ? index : null).filter(val => val !== null);
+            return emptyCells.length > 0 ? emptyCells[Math.floor(Math.random() * emptyCells.length)] : -1;
+        }
+
+        function checkTicWinner() {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+            
+            return winPatterns.some(pattern => {
+                const [a, b, c] = pattern;
+                return ticTacToe.board[a] && ticTacToe.board[a] === ticTacToe.board[b] && ticTacToe.board[a] === ticTacToe.board[c];
+            });
+        }
+
+        function resetTicTacToe() {
+            ticTacToe.board = Array(9).fill('');
+            ticTacToe.currentPlayer = 'X';
+            ticTacToe.gameActive = true;
+            document.getElementById('tic-result').textContent = t('yourTurn');
+            initTicTacToe();
+        }
+
+        // Speed Challenge
+        let speedChallenge = {
+            score: 0,
+            level: 1,
+            timeLeft: 10,
+            active: false,
+            correctButton: 0
+        };
+
+        function startSpeedChallenge() {
+            speedChallenge.score = 0;
+            speedChallenge.level = 1;
+            speedChallenge.timeLeft = 10;
+            speedChallenge.active = true;
+            
+            document.getElementById('speed-score').textContent = `${t('score')}: ${speedChallenge.score}`;
+            showSpeedButtons();
+            speedChallengeTimer();
+        }
+
+        function showSpeedButtons() {
+            if (!speedChallenge.active) return;
+            
+            const colors = ['#e74c3c', '#3498db', '#f39c12', '#2ecc71', '#9b59b6'];
+            const colorNames = [t('red'), t('blue'), t('orange'), t('green'), t('purple')];
+            const buttonContainer = document.getElementById('speed-buttons');
+            const instruction = document.getElementById('speed-instruction');
+            
+            speedChallenge.correctButton = Math.floor(Math.random() * 5);
+            
+            instruction.textContent = `${t('pressCorrectButton')} ${colorNames[speedChallenge.correctButton]}`;
+            
+            buttonContainer.innerHTML = '';
+            
+            for (let i = 0; i < 5; i++) {
+                const button = document.createElement('button');
+                button.style.background = colors[i];
+                button.style.width = '60px';
+                button.style.height = '60px';
+                button.style.border = 'none';
+                button.style.borderRadius = '50%';
+                button.style.margin = '5px';
+                button.style.cursor = 'pointer';
+                button.style.boxShadow = 'var(--shadow)';
+                button.onclick = () => checkSpeedAnswer(i);
+                buttonContainer.appendChild(button);
+            }
+        }
+
+        function checkSpeedAnswer(buttonIndex) {
+            if (!speedChallenge.active) return;
+            
+            if (buttonIndex === speedChallenge.correctButton) {
+                speedChallenge.score += speedChallenge.level * 10;
+                speedChallenge.level++;
+                document.getElementById('speed-score').textContent = `${t('score')}: ${speedChallenge.score}`;
+                setTimeout(showSpeedButtons, 300);
+            } else {
+                speedChallenge.active = false;
+                alert(`${t('gameOver')} ${t('finalScore')}: ${speedChallenge.score}`);
+                document.getElementById('speed-instruction').textContent = t('clickToPlay');
+                document.getElementById('speed-buttons').innerHTML = '';
+            }
+        }
+
+        function speedChallengeTimer() {
+            const timer = setInterval(() => {
+                speedChallenge.timeLeft--;
+                if (speedChallenge.timeLeft <= 0 || !speedChallenge.active) {
+                    clearInterval(timer);
+                    if (speedChallenge.active) {
+                        speedChallenge.active = false;
+                        alert(`${t('timeUp')} ${t('finalScore')}: ${speedChallenge.score}`);
+                        document.getElementById('speed-instruction').textContent = t('clickToPlay');
+                        document.getElementById('speed-buttons').innerHTML = '';
+                    }
+                }
+            }, 1000);
+        }
+
+        // Desert Runner Game
+        function startRunner() {
+            const canvas = document.getElementById('runner-canvas');
+            const ctx = canvas.getContext('2d');
+            let player = { x: 100, y: 300, width: 40, height: 60, jumping: false, velocity: 0 };
+            let obstacles = [];
+            let distance = 0;
+            let gameRunning = true;
+            let speed = 5;
+
+            document.getElementById('runner-score').textContent = `${t('distance')}: ${distance}`;
+
+            function drawPlayer() {
+                ctx.fillStyle = '#3498db';
+                ctx.fillRect(player.x, player.y, player.width, player.height);
+                
+                ctx.fillStyle = '#2c3e50';
+                ctx.fillRect(player.x + 10, player.y + 5, 20, 15);
+                ctx.fillRect(player.x + 5, player.y + 45, 15, 15);
+                ctx.fillRect(player.x + 20, player.y + 45, 15, 15);
+            }
+
+            function drawObstacles() {
+                ctx.fillStyle = '#e74c3c';
+                obstacles.forEach(obstacle => {
+                    ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+                });
+            }
+
+            function drawBackground() {
+                ctx.fillStyle = '#87CEEB';
+                ctx.fillRect(0, 0, canvas.width, 250);
+                
+                ctx.fillStyle = '#DEB887';
+                ctx.fillRect(0, 350, canvas.width, 50);
+                
+                ctx.fillStyle = '#8B4513';
+                for (let i = 0; i < 5; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * 200 - (distance % 200), 350);
+                    ctx.lineTo(i * 200 + 100 - (distance % 200), 200);
+                    ctx.lineTo(i * 200 + 200 - (distance % 200), 350);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            }
+
+            function updateGame() {
+                if (!gameRunning || currentGame !== 'desert-runner') return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawBackground();
+
+                if (player.jumping) {
+                    player.velocity += 1;
+                    player.y += player.velocity;
+                    
+                    if (player.y >= 300) {
+                        player.y = 300;
+                        player.jumping = false;
+                        player.velocity = 0;
+                    }
+                }
+
+                if (obstacles.length === 0 || obstacles[obstacles.length - 1].x < canvas.width - 300) {
+                    obstacles.push({
+                        x: canvas.width,
+                        y: 320,
+                        width: 30,
+                        height: 40
+                    });
+                }
+
+                obstacles.forEach((obstacle, index) => {
+                    obstacle.x -= speed;
+                    if (obstacle.x + obstacle.width < 0) {
+                        obstacles.splice(index, 1);
+                        distance += 10;
+                        speed += 0.1;
+                    }
+                });
+
+                obstacles.forEach(obstacle => {
+                    if (player.x < obstacle.x + obstacle.width &&
+                        player.x + player.width > obstacle.x &&
+                        player.y < obstacle.y + obstacle.height &&
+                        player.y + player.height > obstacle.y) {
+                        gameRunning = false;
+                        alert(`${t('gameOver')} ${t('distance')}: ${Math.floor(distance)}`);
+                    }
+                });
+
+                drawObstacles();
+                drawPlayer();
+
+                document.getElementById('runner-score').textContent = `${t('distance')}: ${Math.floor(distance)}`;
+
+                if (gameRunning) {
+                    gameAnimations['desert-runner'] = requestAnimationFrame(updateGame);
+                }
+            }
+
+            function jump() {
+                if (!player.jumping && gameRunning) {
+                    player.jumping = true;
+                    player.velocity = -15;
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.code === 'Space' || e.key === ' ') && currentGame === 'desert-runner') {
+                    e.preventDefault();
+                    jump();
+                }
+            });
+
+            canvas.addEventListener('click', jump);
+            updateGame();
+        }
+
+        // Ball Bounce Game
+        function startBallGame() {
+            const canvas = document.getElementById('ball-canvas');
+            const ctx = canvas.getContext('2d');
+            let ball = { x: 50, y: 200, vx: 5, vy: 3, radius: 15 };
+            let paddle = { x: 250, y: 350, width: 100, height: 20 };
+            let bricks = [];
+            let score = 0;
+            let gameRunning = true;
+            let keys = {};
+
+            document.getElementById('ball-score').textContent = `${t('score')}: ${score}`;
+
+            for (let row = 0; row < 5; row++) {
+                for (let col = 0; col < 8; col++) {
+                    bricks.push({
+                        x: col * 70 + 35,
+                        y: row * 30 + 50,
+                        width: 60,
+                        height: 25,
+                        visible: true
+                    });
+                }
+            }
+
+            function drawBall() {
+                ctx.fillStyle = '#e74c3c';
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function drawPaddle() {
+                ctx.fillStyle = '#3498db';
+                ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+            }
+
+            function drawBricks() {
+                bricks.forEach(brick => {
+                    if (brick.visible) {
+                        ctx.fillStyle = '#f39c12';
+                        ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
+                        ctx.strokeStyle = '#e67e22';
+                        ctx.strokeRect(brick.x, brick.y, brick.width, brick.height);
+                    }
+                });
+            }
+
+            function updateGame() {
+                if (!gameRunning || currentGame !== 'ball-bounce') return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#2c3e50';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ball.x += ball.vx;
+                ball.y += ball.vy;
+
+                if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) {
+                    ball.vx = -ball.vx;
+                }
+                if (ball.y - ball.radius < 0) {
+                    ball.vy = -ball.vy;
+                }
+
+                if (ball.y + ball.radius > canvas.height) {
+                    gameRunning = false;
+                    alert(`${t('gameOver')} ${t('score')}: ${score}`);
+                    return;
+                }
+
+                if (ball.y + ball.radius > paddle.y && ball.y - ball.radius < paddle.y + paddle.height &&
+                    ball.x > paddle.x && ball.x < paddle.x + paddle.width) {
+                    ball.vy = -ball.vy;
+                    ball.vx += (ball.x - (paddle.x + paddle.width / 2)) * 0.1;
+                }
+
+                bricks.forEach(brick => {
+                    if (brick.visible &&
+                        ball.x > brick.x && ball.x < brick.x + brick.width &&
+                        ball.y > brick.y && ball.y < brick.y + brick.height) {
+                        brick.visible = false;
+                        ball.vy = -ball.vy;
+                        score += 10;
+                    }
+                });
+
+                if (bricks.every(brick => !brick.visible)) {
+                    gameRunning = false;
+                    alert(`${t('youWin')} ${t('finalScore')}: ${score}`);
+                    return;
+                }
+
+                if ((keys['ArrowLeft'] || keys['a']) && paddle.x > 0) {
+                    paddle.x -= 8;
+                }
+                if ((keys['ArrowRight'] || keys['d']) && paddle.x < canvas.width - paddle.width) {
+                    paddle.x += 8;
+                }
+
+                drawBricks();
+                drawPaddle();
+                drawBall();
+
+                document.getElementById('ball-score').textContent = `${t('score')}: ${score}`;
+
+                if (gameRunning) {
+                    gameAnimations['ball-bounce'] = requestAnimationFrame(updateGame);
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (currentGame === 'ball-bounce') {
+                    keys[e.key] = true;
+                }
+            });
+            document.addEventListener('keyup', (e) => {
+                if (currentGame === 'ball-bounce') {
+                    keys[e.key] = false;
+                }
+            });
+
+            updateGame();
+        }
+
+        // Match 3 Game
+        function startMatch3() {
+            const canvas = document.getElementById('match3-canvas');
+            const ctx = canvas.getContext('2d');
+            const gridSize = 8;
+            const cellSize = 45;
+            const colors = ['#e74c3c', '#3498db', '#f39c12', '#2ecc71', '#9b59b6', '#e67e22'];
+            let grid = [];
+            let selected = null;
+            let score = 0;
+
+            document.getElementById('match3-score').textContent = `${t('score')}: ${score}`;
+
+            function initGrid() {
+                grid = [];
+                for (let row = 0; row < gridSize; row++) {
+                    grid[row] = [];
+                    for (let col = 0; col < gridSize; col++) {
+                        grid[row][col] = {
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            x: col * cellSize + 10,
+                            y: row * cellSize + 10
+                        };
+                    }
+                }
+                removeMatches();
+                fillEmpty();
+            }
+
+            function drawGrid() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#f8f9fa';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let row = 0; row < gridSize; row++) {
+                    for (let col = 0; col < gridSize; col++) {
+                        const gem = grid[row][col];
+                        if (gem) {
+                            ctx.fillStyle = gem.color;
+                            ctx.beginPath();
+                            ctx.arc(gem.x + cellSize/2, gem.y + cellSize/2, cellSize/3, 0, Math.PI * 2);
+                            ctx.fill();
+                            
+                            if (selected && selected.row === row && selected.col === col) {
+                                ctx.strokeStyle = '#ffffff';
+                                ctx.lineWidth = 3;
+                                ctx.stroke();
+                            }
+                            
+                            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                            ctx.beginPath();
+                            ctx.arc(gem.x + cellSize/2 - 5, gem.y + cellSize/2 - 5, cellSize/6, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                }
+            }
+
+            function findMatches() {
+                let matches = [];
+                
+                for (let row = 0; row < gridSize; row++) {
+                    let count = 1;
+                    for (let col = 1; col < gridSize; col++) {
+                        if (grid[row][col] && grid[row][col-1] && 
+                            grid[row][col].color === grid[row][col-1].color) {
+                            count++;
+                        } else {
+                            if (count >= 3) {
+                                for (let i = col - count; i < col; i++) {
+                                    matches.push({row, col: i});
+                                }
+                            }
+                            count = 1;
+                        }
+                    }
+                    if (count >= 3) {
+                        for (let i = gridSize - count; i < gridSize; i++) {
+                            matches.push({row, col: i});
+                        }
+                    }
+                }
+                
+                for (let col = 0; col < gridSize; col++) {
+                    let count = 1;
+                    for (let row = 1; row < gridSize; row++) {
+                        if (grid[row][col] && grid[row-1][col] && 
+                            grid[row][col].color === grid[row-1][col].color) {
+                            count++;
+                        } else {
+                            if (count >= 3) {
+                                for (let i = row - count; i < row; i++) {
+                                    matches.push({row: i, col});
+                                }
+                            }
+                            count = 1;
+                        }
+                    }
+                    if (count >= 3) {
+                        for (let i = gridSize - count; i < gridSize; i++) {
+                            matches.push({row: i, col});
+                        }
+                    }
+                }
+                
+                return matches;
+            }
+
+            function removeMatches() {
+                const matches = findMatches();
+                if (matches.length > 0) {
+                    matches.forEach(match => {
+                        grid[match.row][match.col] = null;
+                    });
+                    score += matches.length * 10;
+                    document.getElementById('match3-score').textContent = `${t('score')}: ${score}`;
+                    return true;
+                }
+                return false;
+            }
+
+            function fillEmpty() {
+                for (let col = 0; col < gridSize; col++) {
+                    let emptySpaces = 0;
+                    for (let row = gridSize - 1; row >= 0; row--) {
+                        if (!grid[row][col]) {
+                            emptySpaces++;
+                        } else if (emptySpaces > 0) {
+                            grid[row + emptySpaces][col] = grid[row][col];
+                            grid[row][col] = null;
+                        }
+                    }
+                    
+                    for (let i = 0; i < emptySpaces; i++) {
+                        grid[i][col] = {
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            x: col * cellSize + 10,
+                            y: i * cellSize + 10
+                        };
+                    }
+                }
+            }
+
+            canvas.addEventListener('click', (e) => {
+                if (currentGame !== 'match-3') return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const col = Math.floor((x - 10) / cellSize);
+                const row = Math.floor((y - 10) / cellSize);
+                
+                if (row >= 0 && row < gridSize && col >= 0 && col < gridSize) {
+                    if (!selected) {
+                        selected = {row, col};
+                    } else {
+                        if (selected.row === row && selected.col === col) {
+                            selected = null;
+                        } else {
+                            const rowDiff = Math.abs(selected.row - row);
+                            const colDiff = Math.abs(selected.col - col);
+                            
+                            if ((rowDiff === 1 && colDiff === 0) || (rowDiff === 0 && colDiff === 1)) {
+                                const temp = grid[selected.row][selected.col];
+                                grid[selected.row][selected.col] = grid[row][col];
+                                grid[row][col] = temp;
+                                
+                                if (findMatches().length > 0) {
+                                    setTimeout(() => {
+                                        while (removeMatches()) {
+                                            fillEmpty();
+                                        }
+                                        drawGrid();
+                                    }, 300);
+                                } else {
+                                    const temp = grid[selected.row][selected.col];
+                                    grid[selected.row][selected.col] = grid[row][col];
+                                    grid[row][col] = temp;
+                                }
+                            }
+                            selected = null;
+                        }
+                    }
+                    drawGrid();
+                }
+            });
+
+            initGrid();
+            drawGrid();
+        }
+
+        // Maze Game
+        function generateMaze() {
+            const canvas = document.getElementById('maze-canvas');
+            const ctx = canvas.getContext('2d');
+            const size = 25;
+            const cols = Math.floor(canvas.width / size);
+            const rows = Math.floor(canvas.height / size);
+            let maze = [];
+            let player = {x: 1, y: 1};
+            let exit = {x: cols - 2, y: rows - 2};
+
+            for (let row = 0; row < rows; row++) {
+                maze[row] = [];
+                for (let col = 0; col < cols; col++) {
+                    maze[row][col] = 1;
+                }
+            }
+
+                function carvePath(x, y) {
+                maze[y][x] = 0;
+                
+                const directions = [
+                    [0, -2], [2, 0], [0, 2], [-2, 0]
+                ];
+                
+                directions.sort(() => Math.random() - 0.5);
+                
+                for (let [dx, dy] of directions) {
+                    const nx = x + dx;
+                    const ny = y + dy;
+                    
+                    if (nx > 0 && nx < cols - 1 && ny > 0 && ny < rows - 1 && maze[ny][nx] === 1) {
+                        maze[y + dy/2][x + dx/2] = 0;
+                        carvePath(nx, ny);
+                    }
+                }
+            }
+
+            carvePath(1, 1);
+            maze[exit.y][exit.x] = 2; // Exit
+
+            function drawMaze() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let row = 0; row < rows; row++) {
+                    for (let col = 0; col < cols; col++) {
+                        if (maze[row][col] === 1) {
+                            ctx.fillStyle = '#34495e';
+                            ctx.fillRect(col * size, row * size, size, size);
+                        } else if (maze[row][col] === 2) {
+                            ctx.fillStyle = '#f39c12';
+                            ctx.fillRect(col * size, row * size, size, size);
+                        }
+                    }
+                }
+                
+                // Draw player
+                ctx.fillStyle = '#e74c3c';
+                ctx.beginPath();
+                ctx.arc(player.x * size + size/2, player.y * size + size/2, size/3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function movePlayer(dx, dy) {
+                const newX = player.x + dx;
+                const newY = player.y + dy;
+                
+                if (newX >= 0 && newX < cols && newY >= 0 && newY < rows && maze[newY][newX] !== 1) {
+                    player.x = newX;
+                    player.y = newY;
+                    
+                    if (player.x === exit.x && player.y === exit.y) {
+                        alert(t('reachedExit'));
+                        generateMaze();
+                    }
+                    
+                    drawMaze();
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (currentGame === 'maze') {
+                    e.preventDefault();
+                    switch(e.key) {
+                        case 'ArrowUp': movePlayer(0, -1); break;
+                        case 'ArrowDown': movePlayer(0, 1); break;
+                        case 'ArrowLeft': movePlayer(-1, 0); break;
+                        case 'ArrowRight': movePlayer(1, 0); break;
+                    }
+                }
+            });
+
+            drawMaze();
+        }
+
+        // Platform Jumper Game
+        function startPlatformGame() {
+            const canvas = document.getElementById('platform-canvas');
+            const ctx = canvas.getContext('2d');
+            let player = { x: 50, y: 400, width: 30, height: 30, vx: 0, vy: 0, onGround: false };
+            let platforms = [
+                { x: 0, y: 450, width: canvas.width, height: 50 },
+                { x: 150, y: 350, width: 100, height: 20 },
+                { x: 300, y: 250, width: 100, height: 20 },
+                { x: 450, y: 150, width: 100, height: 20 }
+            ];
+            let coins = [
+                { x: 180, y: 320, collected: false },
+                { x: 330, y: 220, collected: false },
+                { x: 480, y: 120, collected: false }
+            ];
+            let score = 0;
+            let gameRunning = true;
+            let keys = {};
+            const gravity = 0.5;
+            const jumpPower = -12;
+
+            document.getElementById('platform-score').textContent = `${t('score')}: ${score}`;
+
+            function drawPlayer() {
+                ctx.fillStyle = '#3498db';
+                ctx.fillRect(player.x, player.y, player.width, player.height);
+                
+                // Eyes
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(player.x + 5, player.y + 5, 8, 8);
+                ctx.fillRect(player.x + 17, player.y + 5, 8, 8);
+                ctx.fillStyle = '#000';
+                ctx.fillRect(player.x + 7, player.y + 7, 4, 4);
+                ctx.fillRect(player.x + 19, player.y + 7, 4, 4);
+            }
+
+            function drawPlatforms() {
+                ctx.fillStyle = '#2ecc71';
+                platforms.forEach(platform => {
+                    ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+                });
+            }
+
+            function drawCoins() {
+                coins.forEach(coin => {
+                    if (!coin.collected) {
+                        ctx.fillStyle = '#f1c40f';
+                        ctx.beginPath();
+                        ctx.arc(coin.x + 15, coin.y + 15, 10, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = '#f39c12';
+                        ctx.beginPath();
+                        ctx.arc(coin.x + 15, coin.y + 15, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+            }
+
+            function checkCollisions() {
+                player.onGround = false;
+                
+                platforms.forEach(platform => {
+                    if (player.x < platform.x + platform.width &&
+                        player.x + player.width > platform.x &&
+                        player.y < platform.y + platform.height &&
+                        player.y + player.height > platform.y) {
+                        
+                        if (player.vy > 0 && player.y < platform.y) {
+                            player.y = platform.y - player.height;
+                            player.vy = 0;
+                            player.onGround = true;
+                        }
+                    }
+                });
+
+                coins.forEach(coin => {
+                    if (!coin.collected &&
+                        player.x < coin.x + 30 &&
+                        player.x + player.width > coin.x &&
+                        player.y < coin.y + 30 &&
+                        player.y + player.height > coin.y) {
+                        coin.collected = true;
+                        score += 50;
+                        document.getElementById('platform-score').textContent = `${t('score')}: ${score}`;
+                    }
+                });
+
+                if (coins.every(coin => coin.collected)) {
+                    gameRunning = false;
+                    alert(`${t('collectedAllCoins')} ${t('finalScore')}: ${score}`);
+                }
+            }
+
+            function updateGame() {
+                if (!gameRunning || currentGame !== 'platform-jumper') return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Background
+                ctx.fillStyle = '#87CEEB';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Update player physics
+                if (!player.onGround) {
+                    player.vy += gravity;
+                }
+
+                if ((keys['ArrowLeft'] || keys['a']) && player.x > 0) {
+                    player.vx = -5;
+                }
+                if ((keys['ArrowRight'] || keys['d']) && player.x < canvas.width - player.width) {
+                    player.vx = 5;
+                }
+                if (!(keys['ArrowLeft'] || keys['a'] || keys['ArrowRight'] || keys['d'])) {
+                    player.vx = 0;
+                }
+
+                if ((keys['ArrowUp'] || keys[' ']) && player.onGround) {
+                    player.vy = jumpPower;
+                    player.onGround = false;
+                }
+
+                player.x += player.vx;
+                player.y += player.vy;
+
+                if (player.y > canvas.height) {
+                    gameRunning = false;
+                    alert(`${t('gameOver')} ${t('finalScore')}: ${score}`);
+                    return;
+                }
+
+                checkCollisions();
+                drawPlatforms();
+                drawCoins();
+                drawPlayer();
+
+                if (gameRunning) {
+                    gameAnimations['platform-jumper'] = requestAnimationFrame(updateGame);
+                }
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (currentGame === 'platform-jumper') {
+                    keys[e.key] = true;
+                }
+            });
+            document.addEventListener('keyup', (e) => {
+                if (currentGame === 'platform-jumper') {
+                    keys[e.key] = false;
+                }
+            });
+
+            updateGame();
+        }
+
+        // Target Shooting Game
+        function startTargetGame() {
+            const canvas = document.getElementById('target-canvas');
+            const ctx = canvas.getContext('2d');
+            let targets = [];
+            let arrows = [];
+            let score = 0;
+            let gameRunning = true;
+            let targetSpawnTimer = 0;
+
+            document.getElementById('target-score').textContent = `${t('score')}: ${score}`;
+
+            function spawnTarget() {
+                targets.push({
+                    x: Math.random() * (canvas.width - 60) + 30,
+                    y: Math.random() * (canvas.height - 100) + 50,
+                    radius: 30,
+                    rings: [
+                        { color: '#e74c3c', points: 10 },
+                        { color: '#f39c12', points: 20 },
+                        { color: '#f1c40f', points: 50 }
+                    ]
+                });
+            }
+
+            function drawTargets() {
+                targets.forEach(target => {
+                    target.rings.forEach((ring, index) => {
+                        ctx.fillStyle = ring.color;
+                        ctx.beginPath();
+                        ctx.arc(target.x, target.y, target.radius - index * 8, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath();
+                    ctx.arc(target.x, target.y, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            function drawArrows() {
+                ctx.fillStyle = '#8B4513';
+                arrows.forEach(arrow => {
+                    ctx.fillRect(arrow.x - 2, arrow.y, 4, 20);
+                    ctx.fillStyle = '#2c3e50';
+                    ctx.fillRect(arrow.x - 1, arrow.y, 2, 5);
+                    ctx.fillStyle = '#8B4513';
+                });
+            }
+
+            function updateGame() {
+                if (!gameRunning || currentGame !== 'target-shooting') return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Background
+                ctx.fillStyle = '#87CEEB';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#90EE90';
+                ctx.fillRect(0, canvas.height - 50, canvas.width, 50);
+
+                targetSpawnTimer++;
+                if (targetSpawnTimer > 120 && targets.length < 3) {
+                    spawnTarget();
+                    targetSpawnTimer = 0;
+                }
+
+                // Update arrows
+                arrows.forEach((arrow, index) => {
+                    arrow.y -= 10;
+                    if (arrow.y < 0) {
+                        arrows.splice(index, 1);
+                    }
+                });
+
+                // Check collisions
+                arrows.forEach((arrow, arrowIndex) => {
+                    targets.forEach((target, targetIndex) => {
+                        const dx = arrow.x - target.x;
+                        const dy = arrow.y - target.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < target.radius) {
+                            arrows.splice(arrowIndex, 1);
+                            
+                            let points = 10;
+                            if (distance < target.radius - 16) points = 50;
+                            else if (distance < target.radius - 8) points = 20;
+                            
+                            score += points;
+                            document.getElementById('target-score').textContent = `${t('score')}: ${score}`;
+                            
+                            targets.splice(targetIndex, 1);
+                        }
+                    });
+                });
+
+                drawTargets();
+                drawArrows();
+
+                if (gameRunning) {
+                    gameAnimations['target-shooting'] = requestAnimationFrame(updateGame);
+                }
+            }
+
+            canvas.addEventListener('click', (e) => {
+                if (currentGame !== 'target-shooting') return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                
+                arrows.push({ x: x, y: canvas.height - 30 });
+            });
+
+            spawnTarget();
+            updateGame();
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            setupMobileControls();
+            resetTicTacToe();
+            
+            // Set up input event for word quiz
+            const wordInput = document.getElementById('word-input');
+            if (wordInput) {
+                wordInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        submitAnswer();
+                    }
+                });
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (currentGame && document.querySelector(`#${currentGame} canvas`)) {
+                // Redraw current game if needed
+                const canvas = document.querySelector(`#${currentGame} canvas`);
+                if (canvas && canvas.getContext) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+        });
+
+        // Prevent context menu on canvas elements
+        document.addEventListener('contextmenu', (e) => {
+            if (e.target.tagName === 'CANVAS') {
+                e.preventDefault();
+            }
+        });
+
+    </script>
+</body>
